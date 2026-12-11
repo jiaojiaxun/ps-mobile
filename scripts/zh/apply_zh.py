@@ -71,7 +71,9 @@ patch(
     "    private val internalStorageLabel = appContext.getString(R.string.browser_internal_storage)\n"
     "\n"
     "    // Quick-location labels, resolved from resources so every locale ships.\n"
-    "    private val quickLabels = mapOf(\n"
+    "    // Computed per call: the app context's configuration changes when the user\n"
+    "    // switches language, so a cached val would keep the old locale's labels.\n"
+    "    private fun quickLabels(): Map<String, String> = mapOf(\n"
     "        Environment.DIRECTORY_DOWNLOADS to appContext.getString(R.string.quick_downloads),\n"
     "        Environment.DIRECTORY_DOCUMENTS to appContext.getString(R.string.quick_documents),\n"
     "        Environment.DIRECTORY_PICTURES to appContext.getString(R.string.quick_pictures),\n"
@@ -96,7 +98,7 @@ if 'to "Download",' in text:
         p.write_text(
             text.replace(
                 block,
-                "        return quickLabels.mapNotNull { (dir, label) ->",
+                "        return quickLabels().mapNotNull { (dir, label) ->",
                 1,
             ),
             encoding="utf-8",
