@@ -63,7 +63,10 @@ android {
         versionCode = appVersionCode
         versionName = appVersionName
 
-        buildConfigField("String", "GITHUB_OWNER", "\"JustRin\"")
+        // The in-app updater must point at this fork, not the upstream. Pointing at
+        // JustRin/ps-mobile made the app offer an official APK that cannot install
+        // over this build (different signing key) and would drop the zh/move features.
+        buildConfigField("String", "GITHUB_OWNER", "\"jiaojiaxun\"")
         buildConfigField("String", "GITHUB_REPO", "\"ps-mobile\"")
     }
 
