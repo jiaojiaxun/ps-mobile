@@ -101,16 +101,17 @@ replace(
             title = stringResource(R.string.viewer_layers),
             trailing = if (rows.isEmpty()) null else "${session.document.visibleLayerCount}",
             action = when {
+                // Both overrides active: resetting only one of them left the other
+                // unreachable until the first was cleared. Offer both at once.
+                session.hasLayerOffsets && session.hasVisibilityOverrides ->
+                    stringResource(R.string.moves_reset) + " / " + stringResource(R.string.viewer_layers_reset)
                 session.hasLayerOffsets -> stringResource(R.string.moves_reset)
                 session.hasVisibilityOverrides -> stringResource(R.string.viewer_layers_reset)
                 else -> null
             },
             onAction = {
-                when {
-                    session.hasLayerOffsets -> session.resetLayerOffsets()
-                    session.hasVisibilityOverrides -> onResetVisibility()
-                    else -> Unit
-                }
+                if (session.hasLayerOffsets) session.resetLayerOffsets()
+                if (session.hasVisibilityOverrides) onResetVisibility()
             },
         )""",
 )
